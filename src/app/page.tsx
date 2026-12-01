@@ -4,7 +4,7 @@ import ProfileHeader from "@/components/ProfileHeader";
 const profile = {
   name: "Aiden_H",
   bio: "737 조종사, 요즘에는 AI 개발에 관심이 많아요",
-  imageSrc: "/profile-v2.jpg",
+  imageSrc: "/kal737.jpg",
 };
 
 const links = [
