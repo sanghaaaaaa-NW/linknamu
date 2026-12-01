@@ -1,30 +1,53 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* 밝은 회색 그라데이션. 흰 카드가 또렷이 떠 보이도록 배경을 한 톤 낮췄습니다. */
+  --bg-from: #ecebe9;
+  --bg-to: #dcdad7;
+  --foreground: #1f1d1b;
+  --muted: #6b6762;
 }
 
 @theme inline {
-  --color-background: var(--background);
   --color-foreground: var(--foreground);
-  /* 영문·숫자·기호: San Francisco(-apple-system), 한글: Apple SD 산돌고딕 Neo.
-     Apple 기기가 아니면 뒤쪽의 각 OS 기본 글꼴로 대체됩니다. */
+  --color-muted: var(--muted);
   --font-sans:
-    -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI",
-    "Malgun Gothic", Roboto, "Noto Sans KR", sans-serif;
+    var(--font-pretendard), -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Segoe UI", "Malgun Gothic", Roboto, "Noto Sans KR",
+    sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --bg-from: #18181a;
+    --bg-to: #232326;
+    --foreground: #f3ebe4;
+    --muted: #b3a398;
   }
 }
 
+html {
+  background-color: var(--bg-from);
+}
+
 body {
-  background: var(--background);
+  /* 위쪽이 살짝 밝고 아래로 갈수록 짙어지는 회색. 은은한 빛 번짐으로 평면감을 줄입니다. */
+  background:
+    radial-gradient(60rem 40rem at 50% -10%, rgb(255 255 255 / 0.45), transparent 60%),
+    linear-gradient(180deg, var(--bg-from) 0%, var(--bg-to) 100%);
+  background-attachment: fixed;
   color: var(--foreground);
   font-family: var(--font-sans);
+  letter-spacing: -0.01em;
+  word-break: keep-all;
+}
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background:
+      radial-gradient(60rem 40rem at 50% -10%, rgb(255 255 255 / 0.05), transparent 60%),
+      linear-gradient(180deg, var(--bg-from) 0%, var(--bg-to) 100%);
+    background-attachment: fixed;
+  }
 }
